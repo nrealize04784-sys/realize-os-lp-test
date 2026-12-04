@@ -1,49 +1,34 @@
 (() => {
-  "use strict";
-  const endpoint = window.RO_LEAD_CONFIG?.endpoint;
-  const sample = {company:"【社内テスト】サンプル株式会社",name:"テスト 太郎",email:"test@example.com",phone:"0000000000"};
-  document.querySelectorAll("[data-test-destination]").forEach(a => a.addEventListener("click", e => {
-    e.preventDefault();
-    alert("社内テストのため外部へ移動しません。リンク先: " + a.dataset.testDestination);
-  }));
-  const query = new URLSearchParams(location.search);
-  const utm = {
-    utm_source: ["meta","google","test"].includes(query.get("utm_source")) ? query.get("utm_source") : "test",
-    utm_medium: ["cpc","test"].includes(query.get("utm_medium")) ? query.get("utm_medium") : "test",
-    utm_campaign: "lp_test"
-  };
-  for (const form of document.querySelectorAll(".ro-lead-form")) {
-    const submit = form.querySelector(".ro-submit");
-    const status = form.querySelector(".ro-status");
-    const gate = form.querySelector(".ro-turnstile");
-    const say = (text,state="")=>{status.textContent=text;status.dataset.state=state;};
-    gate.innerHTML = '<div class="ro-field"><button type="button" class="ro-test-fill">テスト用データを自動入力</button><label>社内テストコード<input name="test_code" type="password" autocomplete="off" maxlength="128" minlength="24" required></label><p class="ro-privacy">個人情報や普段使うパスワードは入力しないでください。</p></div>';
-    const code = form.elements.namedItem("test_code");
-    const fill = gate.querySelector(".ro-test-fill");
-    const enabled = endpoint === "https://rlamhvosytjpdfogbcua.supabase.co/functions/v1/ro-lead-test";
-    let pending = false, done = false;
-    const sync = ()=>{submit.disabled = !enabled || pending || done || code.value.length < 24;};
-    fill.addEventListener("click",()=>{for(const [key,value] of Object.entries(sample))form.elements.namedItem(key).value=value;code.focus();sync();});
-    code.addEventListener("input",sync);
-    say("テスト用データを自動入力し、社内テストコードを入力してください。");
-    sync();
-    form.addEventListener("submit",async e=>{
-      e.preventDefault();
-      if (!enabled || pending || done || !form.reportValidity()) return;
-      const data = Object.fromEntries(new FormData(form));
-      if (data.website || !Object.entries(sample).every(([k,v])=>data[k]===v)) {
-        say("実際の個人情報は送信できません。テスト用データを自動入力してください。","error");return;
-      }
-      pending=true; sync();say("テストデータを保存しています。");
-      const controller = new AbortController();
-      const timeout = setTimeout(()=>controller.abort(),15000);
-      try {
-        const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({source:form.dataset.lp,kind:data.kind,company:data.company,name:data.name,email:data.email,phone:data.phone,test_code:data.test_code,utm}),signal:controller.signal,credentials:"omit",cache:"no-store"});
-        const result = await response.json().catch(()=>({}));
-        if(!response.ok || result.ok!==true) throw new Error("not saved");
-        done=true;form.reset();say("テスト受付完了。Supabaseに保存しました。メールは送信していません。","success");submit.textContent="テスト受付完了";
-      }catch{say("保存を確認できませんでした。テストコードとEdge Function設定を確認してください。","error");}
-      finally{clearTimeout(timeout);pending=false;code.value="";sync();}
-    });
-  }
+"use strict";
+const cfg=window.RO_LEAD_CONFIG||{};
+const endpoint="https://rlamhvosytjpdfogbcua.supabase.co/rest/v1/lp_test_inquiries";
+const enabled=cfg.endpoint===endpoint && typeof cfg.publishableKey==="string" && cfg.publishableKey.startsWith("sb_publishable_");
+const sample={company:"【テスト】株式会社サンプル",name:"テスト太郎",email:"ro-test@example.com",phone:"00000000000"};
+document.querySelectorAll("[data-test-destination]").forEach(a=>{if(a.dataset.testDestination==="https://lin.ee/R2ETDv5"){a.href=a.dataset.testDestination;a.rel="noopener noreferrer";}});
+for(const form of document.querySelectorAll(".ro-lead-form")){
+ const submit=form.querySelector(".ro-submit"),status=form.querySelector(".ro-status"),gate=form.querySelector(".ro-turnstile");
+ const say=(message,state="")=>{status.textContent=message;status.dataset.state=state;};
+ const fields=Object.keys(sample);
+ fields.forEach(name=>{const el=form.elements.namedItem(name);el.readOnly=true;el.autocomplete="off";});
+ let pending=false,done=false;
+ gate.innerHTML='<button type="button" class="ro-test-fill">テスト用データを自動入力</button><p class="ro-privacy">公開テスト専用。ダミーデータのみ保存し、メールは送信しません。</p>';
+ const fill=gate.querySelector(".ro-test-fill");
+ const valid=()=>fields.every(name=>form.elements.namedItem(name).value===sample[name]);
+ const sync=()=>{submit.disabled=!enabled||pending||done||!valid();fill.disabled=pending||done;submit.textContent=pending?"保存中…":done?"テスト受付完了":"テスト送信 →";};
+ fill.addEventListener("click",()=>{if(pending||done)return;fields.forEach(name=>form.elements.namedItem(name).value=sample[name]);say("テスト用データを入力しました。");sync();});
+ say(enabled?"テスト用データを自動入力してください。":"接続設定が未完了です。");sync();
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();if(!enabled||pending||done||!valid()||!form.reportValidity())return;
+  const d=Object.fromEntries(new FormData(form)),source=form.dataset.lp;
+  if(d.website||!["ro01","ro02","ro03","ro04"].includes(source)||!["guide","contact"].includes(d.kind))return;
+  pending=true;sync();say("Supabaseに保存しています。");
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   const res=await fetch(endpoint,{method:"POST",headers:{"apikey":cfg.publishableKey,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({lp_source:source,inquiry_type:d.kind==="guide"?"資料請求":"お問い合わせ",company_name:sample.company,full_name:sample.name,email:sample.email,phone:sample.phone}),signal:controller.signal,credentials:"omit",cache:"no-store"});
+   if(res.status!==201)throw Error("save failed");
+   done=true;say("Supabaseへのテスト保存が完了しました。実際の資料請求・メール送信は行われていません。","success");
+  }catch{say("テスト保存を確認できませんでした。Supabaseの接続状態をご確認ください。","error");}
+  finally{clearTimeout(timer);pending=false;sync();}
+ });
+}
 })();
