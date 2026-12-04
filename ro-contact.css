@@ -1,0 +1,29 @@
+/* REALIZE OS shared contact form */
+.ro-lead-card{box-sizing:border-box;width:100%;min-width:0;max-width:640px;margin-inline:auto;padding:clamp(20px,4vw,34px);background:#fff;color:#173d35;text-align:left;border:1px solid #cbd6ca;box-shadow:0 12px 32px #123e3610;border-radius:4px;line-height:1.65;font-family:inherit}
+.ro-lead-card *{box-sizing:border-box}
+.ro-lead-card h3{font-size:clamp(21px,4.8vw,27px)!important;font-weight:700;line-height:1.4!important;color:#173d35!important;margin:0 0 18px!important;text-align:left;letter-spacing:0}
+.ro-lead-card form{display:grid!important;gap:16px!important;min-width:0;margin:0!important}
+.ro-lead-card .ro-field{display:grid;gap:6px;min-width:0;margin:0;padding:0;border:0;color:#173d35;text-align:left}
+.ro-lead-card .ro-field label,.ro-lead-card legend{color:#173d35!important;font-size:14px!important;font-weight:700!important;line-height:1.5;display:block;text-align:left;margin:0;padding:0}
+.ro-lead-card .ro-required{font-size:11px;color:#80652b;padding-left:6px;font-weight:600}
+.ro-lead-card .ro-radio{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+.ro-lead-card .ro-radio label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500!important;white-space:nowrap}
+.ro-lead-card input:not([type=radio]):not([type=checkbox]){display:block;width:100%;min-width:0;max-width:100%;height:48px!important;padding:12px!important;border:1px solid #b7c5b9!important;background:#fff!important;color:#173d35!important;border-radius:3px!important;font:inherit!important;font-size:16px!important;box-shadow:none!important}
+.ro-lead-card input[type=radio]{appearance:auto!important;width:18px!important;height:18px!important;accent-color:#173d35}
+.ro-lead-card input:focus-visible,.ro-lead-card button:focus-visible,.ro-lead-card a:focus-visible{outline:2px solid #b28b39;outline-offset:3px}
+.ro-lead-card .ro-privacy,.ro-lead-card .ro-status{font-size:13px!important;color:#42584c!important;line-height:1.7!important;margin:0!important;text-align:left}
+.ro-lead-card .ro-status[data-state=error]{color:#9b2828!important}
+.ro-lead-card .ro-status[data-state=success]{color:#176248!important;font-weight:700}
+.ro-lead-card .ro-submit{width:100%;min-height:52px;background:#173d35!important;color:white!important;font:inherit;font-size:16px;font-weight:700;border:0;border-radius:3px;cursor:pointer;padding:12px;text-align:center;display:block}
+.ro-lead-card .ro-submit:disabled{opacity:.58;cursor:not-allowed}
+.ro-lead-card .ro-line{border-top:1px solid #d2d8d1;margin-top:23px;padding-top:20px;text-align:center}
+.ro-lead-card .ro-line h4{color:#173d35!important;font-size:18px!important;line-height:1.5!important;margin:0 0 7px!important}
+.ro-lead-card .ro-line p{color:#42584c!important;font-size:13px!important;margin:0 0 12px!important;line-height:1.65!important;text-align:center}
+.ro-lead-card .ro-line a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.ro-lead-card .ro-line img{width:auto!important;height:36px!important;max-width:100%;display:block}
+.ro-lead-section{padding:60px 20px 100px;background:#f7f7f2}
+.ro-lead-card .ro-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:600px){.ro-lead-card{padding:20px 16px}.ro-lead-card .ro-radio{gap:2px 14px}.ro-lead-section{padding:38px 15px 95px}}
+@media print{.ro-lead-card,.ro-lead-section{display:none!important}}
+
+.ro-test-fill{padding:10px 14px;border:1px solid #173d35;background:#fff;color:#173d35;font-weight:700;border-radius:3px;cursor:pointer;min-height:44px}
