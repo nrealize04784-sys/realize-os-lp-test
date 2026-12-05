@@ -4,6 +4,8 @@
   if (!form || form.dataset.connected) return;
   form.dataset.connected = 'true';
   const source = form.dataset.lp;
+  const previewNote = document.querySelector('.rp02-test-note');
+  if (previewNote) previewNote.textContent = '社内テスト版：指定のダミーデータでSupabase保存とMeta計測を確認できます。実在する個人情報は入力できません。メール送信は行いません。';
   const sample = { company: '【社内テスト】サンプル株式会社', name: 'テスト太郎', email: 'test@example.com', phone: '00000000000' };
   const field = key => form.elements.namedItem(key === 'name' && source === 'rp03' ? 'person' : key);
   const submit = form.querySelector('[type=submit]');
