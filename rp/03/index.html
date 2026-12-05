@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ja">
+<html data-lp="rp03" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -396,7 +396,7 @@ body{overflow-x:clip}
 
 
 </style>
-<meta content="REALIZE PARTNER｜10社限定募集・無料体験" property="og:title"/><meta name="robots" content="noindex,nofollow"><script>document.addEventListener("submit",function(e){if(e.target.id==="trialForm"){e.preventDefault();e.stopImmediatePropagation();document.getElementById("rp-preview-status").textContent="社内テスト：Supabase受付の接続確認前のため、送信は停止しています。";}},true);</script></head>
+<meta content="REALIZE PARTNER｜10社限定募集・無料体験" property="og:title"/><meta name="robots" content="noindex,nofollow"><script src="../../lp-tracking.js?v=20261205" defer></script><script src="../../lp-lead.js?v=20261205" defer></script></head>
 <body><aside role="note" style="position:relative;z-index:1000;background:#ffedbf;color:#382b12;text-align:center;padding:12px 15px;font:700 14px/1.5 system-ui,sans-serif">社内テスト専用｜本番受付・広告配信には使用しないでください。</aside>
 <header class="site-header">
 <div class="container header-inner">
@@ -755,7 +755,7 @@ body{overflow-x:clip}
 
 <a class="btn btn-gold split-contact-cta" href="#contact">無料体験フォームへ進む</a></div>
 </div>
-</section><section class="section application-section" id="contact"><div class="application-inner"><div class="label-en">FREE EXPERIENCE / APPLICATION</div><h2 class="title-mincho application-title">無料体験のお申し込み</h2><p class="application-lead">お申し込み後、PRESIDENT JOURNEYとOSMAデモ版の体験URLをご案内します。体験後は担当者からお電話でご連絡します。</p><form action="#contact" class="trial-form" id="trialForm" method="POST"><p id="rp-preview-status" role="status" style="font-size:14px;font-weight:700;color:#7a5424">現在は表示確認専用です。実際の個人情報を入力しないでください。</p>
+</section><section class="section application-section" id="contact"><div class="application-inner"><div class="label-en">FREE EXPERIENCE / APPLICATION</div><h2 class="title-mincho application-title">無料体験のお申し込み</h2><p class="application-lead">お申し込み後、PRESIDENT JOURNEYとOSMAデモ版の体験URLをご案内します。体験後は担当者からお電話でご連絡します。</p><form action="#contact" class="trial-form" id="trialForm" data-lp="rp03" method="POST"><p id="rp-preview-status" role="status" style="font-size:14px;font-weight:700;color:#7a5424">社内テスト専用です。指定のダミーデータのみ受付します。</p>
 
 
 
@@ -792,11 +792,11 @@ body{overflow-x:clip}
 <label class="privacy-check" for="agree">
 <input id="agree" name="agree" required="" type="checkbox">
 <span>体験URLのご案内メールの送付と、<wbr/>担当者からの電話連絡に同意します。
-<small>申込内容は、体験案内・申込通知・お電話のために使用します。送信には外部フォーム受付サービス（FormSubmit）を利用します。広告効果の測定にGoogle・MetaのCookie等を利用し、ページ閲覧と申込完了を記録します。氏名・メールアドレス・電話番号は広告の計測イベントに含めません。</small></span>
+<small>申込内容は、体験案内・申込通知・お電話のために使用します。社内テストではSupabaseにダミーデータを保存します。メール送信は行いません。広告効果の測定にGoogle・MetaのCookie等を利用し、ページ閲覧と申込完了を記録します。氏名・メールアドレス・電話番号は広告の計測イベントに含めません。</small></span>
 </input></label>
-<button class="btn btn-form" id="trialSubmit" type="submit" disabled>無料体験を申し込む <span aria-hidden="true">↗</span></button>
+<div class="form-field"><label for="rp03-test-code">社内テストコード（必須）</label><input id="rp03-test-code" name="test_code" type="password" autocomplete="off" minlength="24" maxlength="128" required placeholder="設定済みの社内テストコード"></div><button class="btn btn-form" type="button" data-test-fill>テスト用データを自動入力</button><button class="btn btn-form" id="trialSubmit" type="submit" disabled>無料体験を申し込む <span aria-hidden="true">↗</span></button>
 <div aria-live="polite" class="trial-status-message" hidden="" id="trialStatus" role="status"></div>
-<p class="form-footnote">※ 送信後、受付サービスで確認を完了すると、このページに受付完了が表示されます。自動返信メールが届かない場合は、迷惑メールフォルダもご確認ください。</p>
+<p class="form-footnote">※ 社内テスト専用です。保存成功後にMetaへLeadを送信します。メール送信は行いません。</p>
 </form></div></section>
 </main>
 <footer class="footer">
