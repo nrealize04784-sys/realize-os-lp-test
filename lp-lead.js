@@ -4,6 +4,32 @@
   if (!form || form.dataset.connected) return;
   form.dataset.connected = 'true';
   const source = form.dataset.lp;
+  // Explicit user-initiated LINE contact, separate from the test form and Meta Lead.
+  const lineDestination = 'https://lin.ee/R2ETDv5';
+  if (['ro01','ro02','ro03','ro04'].includes(source)) {
+    document.querySelectorAll('a[data-test-destination]').forEach(link => {
+      if (link.dataset.testDestination === lineDestination) {
+        link.href = lineDestination;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    });
+  } else if (['rp01','rp02','rp03'].includes(source) && !document.querySelector('[data-lp-line-cta]')) {
+    const panel = document.createElement('div');
+    panel.setAttribute('data-lp-line-cta', '');
+    panel.style.cssText = 'margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(128,128,128,.3);text-align:center;';
+    const label = document.createElement('p');
+    label.textContent = 'LINEからも加盟・サービスについてご相談いただけます。';
+    label.style.cssText = 'margin:0 0 12px;font-size:14px;line-height:1.6;';
+    const link = document.createElement('a');
+    link.href = lineDestination;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'LINEで友だち追加';
+    link.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;padding:10px 24px;box-sizing:border-box;background:#06C755;color:#06351b;border:1px solid #06C755;border-radius:6px;text-decoration:none;font-size:15px;font-weight:700;line-height:1.4;';
+    panel.append(label,link);
+    form.insertAdjacentElement('afterend',panel);
+  }
   const previewNote = document.querySelector('.rp02-test-note');
   if (previewNote) previewNote.textContent = '社内テスト版：指定のダミーデータでSupabase保存とMeta計測を確認できます。実在する個人情報は入力できません。メールテストは本部宛にのみ送信します。';
   // Keep the existing design and advertising events unchanged.
