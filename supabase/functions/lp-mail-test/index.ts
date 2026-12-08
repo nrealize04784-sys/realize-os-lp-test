@@ -3,7 +3,7 @@ const origin="https://nrealize04784-sys.github.io";
 const cors={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"content-type","Vary":"Origin","Cache-Control":"no-store"};
 const reply=(status:number,data:Record<string,unknown>)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json; charset=utf-8"}});
 const recipient="RC@n-realize.co.jp";
-const guideObject="lp-guides/realize-os-guide.pdf";
+const guideObject="lp-guides/realize_os.guide.pdf";
 const guideFilename="REALIZE OS_法人導入まるわかりガイド.pdf";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const sources=["ro01_test","ro02_test","ro03_test","ro04_test","rp01_test","rp02_test","rp03_test"];
